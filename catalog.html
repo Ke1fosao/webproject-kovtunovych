@@ -24,7 +24,7 @@
     <form class="kit-panel catalog-search" id="catalog-search" aria-label="Пошук у довіднику">
       <div class="field">
         <label class="field__label" for="catalog-query">Назва рослини</label>
-        <input class="field__input" type="search" id="catalog-query" name="query" placeholder="Наприклад, монстера">
+        <input class="field__input" type="search" id="catalog-query" name="query" autocomplete="off" placeholder="Наприклад, монстера">
       </div>
       <div class="field">
         <label class="field__label" for="catalog-category">Категорія</label>
@@ -32,7 +32,6 @@
           <option value="">Усі категорії</option>
         </select>
       </div>
-      <button class="button button--primary" type="submit">Знайти</button>
     </form>
     <p class="kit-copy kit-copy--muted" id="catalog-count" aria-live="polite"></p>
     <section class="catalog-results" id="catalog-results" aria-label="Результати пошуку"></section>

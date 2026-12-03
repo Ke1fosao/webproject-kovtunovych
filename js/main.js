@@ -4,6 +4,7 @@ import { renderList } from './ui/renderList.js';
 
 const store = new Store(plants);
 const form = document.querySelector('#catalog-search');
+const queryInput = document.querySelector('#catalog-query');
 const categorySelect = document.querySelector('#catalog-category');
 const list = document.querySelector('#catalog-results');
 const count = document.querySelector('#catalog-count');
@@ -13,22 +14,27 @@ const dialogText = dialog.querySelector('.modal__text');
 
 categorySelect.append(...categories.map(({ id, name }) => new Option(name, id)));
 
-function showResults(items) {
-  const sorted = store.sortedByTitle(items);
+let state = { query: '', category: '' };
+
+function update() {
+  const matches = store.search(state.query)
+    .filter(plant => !state.category || plant.categoryId === Number(state.category));
+  const sorted = store.sortedByTitle(matches);
   list.innerHTML = renderList(sorted);
   count.textContent = `Результатів: ${sorted.length}`;
 }
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const fields = new FormData(form);
-  const query = fields.get('query');
-  const category = fields.get('category');
-  const matches = category
-    ? store.byCategory(category).filter(plant => plant.matches(query))
-    : store.search(query);
-  showResults(matches);
+queryInput.addEventListener('input', () => {
+  state = { ...state, query: queryInput.value };
+  update();
 });
+
+categorySelect.addEventListener('change', () => {
+  state = { ...state, category: categorySelect.value };
+  update();
+});
+
+form.addEventListener('submit', event => event.preventDefault());
 
 list.addEventListener('click', event => {
   const button = event.target.closest('button[data-id]');
@@ -47,5 +53,5 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => dialog.classList.remove('modal--open'));
 
-showResults(store.all());
+update();
 console.log('countByCategory()', store.countByCategory());
