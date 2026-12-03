@@ -33,6 +33,12 @@
           <button class="button button--ghost" type="button" data-category="" aria-pressed="true">Усі</button>
         </div>
       </div>
+      <div class="kit-controls feedback-form__wide">
+        <label for="catalog-sort">Сортування</label>
+        <select id="catalog-sort" class="field__input"><option value="asc">А–Я</option><option value="desc">Я–А</option></select>
+        <button id="catalog-refresh" class="button button--secondary" type="button">Оновити дані</button>
+        <button id="catalog-reset" class="button button--ghost" type="button">Скинути фільтри</button>
+      </div>
     </form>
     <p class="kit-copy kit-copy--muted" id="catalog-count" aria-live="polite"></p>
     <section class="catalog-results" id="catalog-results" aria-label="Результати пошуку"></section>

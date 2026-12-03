@@ -1,3 +1,5 @@
+import { debounce } from './utils/debounce.js';
+import { readCache, writeCache, readStorage, writeStorage } from './services/cache.js';
 import { getPlants } from './services/api.js';
 import { initFeedbackForm } from './ui/feedbackForm.js';
 import { categories } from './data/plants.js';
@@ -25,28 +27,42 @@ for (const { id, name } of categories) {
   categoryControls.append(button);
 }
 
-let state = { query: '', category: '' };
+const filtersKey = 'polyvnyk:filters';
+const defaults = { query: '', category: '', sort: 'asc' };
+let state = { ...defaults, ...readStorage(filtersKey) };
+let active;
+let status = 'loading';
+const sort = document.querySelector('#catalog-sort');
+queryInput.value = state.query;
+sort.value = state.sort;
+categoryControls.querySelectorAll('button').forEach(button =>
+  button.setAttribute('aria-pressed', String(button.dataset.category === state.category)));
 
 function update() {
-  const matches = store.search(state.query)
-    .filter(plant => !state.category || plant.categoryId === Number(state.category));
+  if (status !== 'success') return;
+  const matches = store.all().filter(plant => !state.category || plant.categoryId === Number(state.category));
   const sorted = store.sortedByTitle(matches);
+  if (state.sort === 'desc') sorted.reverse();
   list.innerHTML = renderList(sorted);
   count.textContent = `Результатів: ${sorted.length}`;
 }
 
+const searchLater = debounce(() => load());
 queryInput.addEventListener('input', () => {
+  active?.abort();
   state = { ...state, query: queryInput.value };
-  update();
+  writeStorage(filtersKey, state);
+  searchLater();
 });
 
 categoryControls.addEventListener('click', event => {
   const button = event.target.closest('button[data-category]');
   if (!button) return;
 
-  categoryControls.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+  categoryControls.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
   button.setAttribute('aria-pressed', 'true');
   state = { ...state, category: button.dataset.category };
+  writeStorage(filtersKey, state);
   update();
 });
 
@@ -79,17 +95,54 @@ dialog.addEventListener('close', () => {
 });
 
 update();
-async function load() {
+sort.addEventListener('change', () => {
+  state = { ...state, sort: sort.value };
+  writeStorage(filtersKey, state);
+  update();
+});
+document.querySelector('#catalog-refresh').addEventListener('click', () => load(true));
+document.querySelector('#catalog-reset').addEventListener('click', () => {
+  state = { ...defaults };
+  writeStorage(filtersKey, null);
+  queryInput.value = '';
+  sort.value = state.sort;
+  categoryControls.querySelectorAll('button').forEach(button =>
+    button.setAttribute('aria-pressed', String(!button.dataset.category)));
+  load();
+});
+let feedbackReady = false;
+
+async function load(force = false) {
+  active?.abort();
+  const controller = new AbortController();
+  active = controller;
+  const key = 'polyvnyk:gbif:' + state.query.trim().toLowerCase();
+  status = 'loading';
   count.textContent = 'Завантаження рослин…';
   list.innerHTML = '<div class="alert alert--warning" role="status">Отримуємо дані з GBIF…</div>';
   try {
-    const plants = await getPlants();
+    const cached = force ? null : readCache(key);
+    const plants = cached ?? await getPlants(state.query, { signal: controller.signal });
+    if (controller.signal.aborted) return;
+    if (!cached) writeCache(key, plants);
     store = new Store(plants);
+    status = 'success';
     update();
-    initFeedbackForm(document.querySelector('#feedback-form'), store.sortedByTitle());
+    if (!feedbackReady && plants.length) {
+      initFeedbackForm(document.querySelector('#feedback-form'), store.sortedByTitle());
+      feedbackReady = true;
+    }
   } catch (error) {
+    if (controller.signal.aborted || error.name === 'AbortError') return;
+    status = 'error';
     count.textContent = '';
-    list.innerHTML = '<div class="alert alert--error" role="alert">Не вдалося завантажити довідник.</div>';
+    const reason = !navigator.onLine ? 'Немає підключення до мережі.'
+      : error.status === 404 ? 'Ресурс GBIF не знайдено (404).'
+      : error.status ? `Помилка сервера GBIF (${error.status}).`
+      : 'Не вдалося отримати відповідь від GBIF.';
+    list.innerHTML = '<div class="alert alert--error" role="alert"><span></span><button type="button" class="button button--secondary">Спробувати ще раз</button></div>';
+    list.querySelector('span').textContent = reason;
+    list.querySelector('button').addEventListener('click', () => load(true));
   }
 }
 load();
