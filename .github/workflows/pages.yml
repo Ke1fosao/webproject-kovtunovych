@@ -25,8 +25,8 @@ jobs:
       - run: npm run build:css
       - run: |
           mkdir -p dist/css
-          cp index.html ui-kit.html dist/
-          cp -R assets dist/
+          cp index.html ui-kit.html catalog.html dist/
+          cp -R assets js dist/
           cp css/main.css dist/css/
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Довідник рослин · Поливник</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="kit-page">
+  <header class="kit-header">
+    <span class="kit-header__brand">Поливник</span>
+    <nav class="nav" aria-label="Основна навігація">
+      <a class="nav__link" href="index.html">Головна</a>
+      <a class="nav__link nav__link--active" href="catalog.html" aria-current="page">Довідник</a>
+      <a class="nav__link" href="ui-kit.html">UI-кіт</a>
+    </nav>
+  </header>
+  <main class="kit-shell">
+    <div class="kit-intro">
+      <h1 class="kit-intro__title">Довідник рослин</h1>
+      <p class="kit-intro__description">Знайдіть кімнатну рослину за звичайною або науковою назвою.</p>
+    </div>
+    <form class="kit-panel catalog-search" id="catalog-search" aria-label="Пошук у довіднику">
+      <div class="field">
+        <label class="field__label" for="catalog-query">Назва рослини</label>
+        <input class="field__input" type="search" id="catalog-query" name="query" placeholder="Наприклад, монстера">
+      </div>
+      <div class="field">
+        <label class="field__label" for="catalog-category">Категорія</label>
+        <select class="field__input" id="catalog-category" name="category">
+          <option value="">Усі категорії</option>
+        </select>
+      </div>
+      <button class="button button--primary" type="submit">Знайти</button>
+    </form>
+    <p class="kit-copy kit-copy--muted" id="catalog-count" aria-live="polite"></p>
+    <section class="catalog-results" id="catalog-results" aria-label="Результати пошуку"></section>
+    <noscript>Для формування довідника потрібен JavaScript.</noscript>
+  </main>
+  <dialog class="modal" id="plant-details" aria-labelledby="details-title">
+    <div class="modal__overlay" aria-hidden="true"></div>
+    <div class="modal__window">
+      <h2 class="modal__title kit-heading" id="details-title"></h2>
+      <p class="modal__text kit-copy"></p>
+      <form class="modal__close" method="dialog">
+        <button class="button button--secondary" type="submit" autofocus>Закрити</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
