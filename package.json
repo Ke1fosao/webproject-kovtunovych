@@ -1,0 +1,25 @@
+{
+  "name": "webproject-kovtunovych",
+  "version": "1.0.0",
+  "description": "Наскрізний проєкт з дисципліни «Вебтехнології та вебдизайн».",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "css": "sass scss/main.scss css/main.css --watch --style=expanded",
+    "build:css": "sass scss/main.scss css/main.css --style=compressed --no-source-map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ke1fosao/webproject-kovtunovych.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ke1fosao/webproject-kovtunovych/issues"
+  },
+  "homepage": "https://github.com/Ke1fosao/webproject-kovtunovych#readme",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  },
+  "private": true
+}
