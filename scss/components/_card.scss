@@ -1,0 +1,54 @@
+@use '../abstracts/variables' as v;
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.9rem;
+  padding: 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color v.$transition;
+
+  &:hover { border-color: var(--color-border-strong); }
+
+  &--featured {
+    border-color: var(--color-accent-text);
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.72;
+    border-radius: 0.5rem;
+    object-fit: cover;
+  }
+
+  &__body {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  &__meta {
+    color: var(--color-muted);
+    font-size: 0.83rem;
+  }
+
+  &__title {
+    font: 700 1.36rem/1.2 Georgia, serif;
+  }
+
+  &__text {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: space-between;
+  }
+}
