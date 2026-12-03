@@ -28,6 +28,9 @@ jobs:
           cp index.html ui-kit.html catalog.html dist/
           cp -R assets js dist/
           cp css/main.css dist/css/
+      - run: npm ci && npm run build
+        working-directory: webproject-react
+      - run: cp -R webproject-react/dist dist/react
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
