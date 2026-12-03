@@ -11,6 +11,7 @@ const count = document.querySelector('#catalog-count');
 const dialog = document.querySelector('#plant-details');
 const dialogTitle = dialog.querySelector('.modal__title');
 const dialogText = dialog.querySelector('.modal__text');
+let lastTrigger;
 
 categorySelect.append(...categories.map(({ id, name }) => new Option(name, id)));
 
@@ -45,6 +46,7 @@ list.addEventListener('click', event => {
   const plant = store.byId(id);
   if (!plant) return;
 
+  lastTrigger = button;
   dialogTitle.textContent = plant.name;
   dialogText.textContent = plant.description;
   dialog.classList.add('modal--open');
@@ -54,7 +56,12 @@ list.addEventListener('click', event => {
 dialog.addEventListener('click', event => {
   if (event.target.classList.contains('modal__overlay')) dialog.close();
 });
-dialog.addEventListener('close', () => dialog.classList.remove('modal--open'));
+dialog.addEventListener('close', () => {
+  dialog.classList.remove('modal--open');
+  const target = lastTrigger?.isConnected ? lastTrigger : queryInput;
+  target.focus({ preventScroll: true });
+  lastTrigger = undefined;
+});
 
 update();
 console.log('countByCategory()', store.countByCategory());
