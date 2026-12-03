@@ -7,16 +7,16 @@ const sectionLinks = document.querySelectorAll('.nav__link');
 
 const descriptions = {
   example: {
-    title: 'Картка книжки',
-    text: 'У цьому вікні можна показати короткий опис і дані про видання, залишаючись на сторінці каталогу.',
+    title: 'Картка рослини',
+    text: 'У цьому вікні можна переглянути опис рослини, залишаючись у довіднику.',
   },
-  forest: {
-    title: 'Лісова пісня',
-    text: 'Драма-феєрія Лесі Українки про зустріч Мавки й Лукаша та зв’язок людини з природою.',
+  monstera: {
+    title: 'Монстера',
+    text: 'Кімнатна ліана з великим листям, у якому з віком з’являються розрізи й отвори.',
   },
-  sea: {
-    title: 'Майстер корабля',
-    text: 'Роман Юрія Яновського про кінематографістів, будівництво вітрильника й життя в приморському місті.',
+  sansevieria: {
+    title: 'Сансевієрія',
+    text: 'Рослина з прямостоячим смугастим листям, відома також як тещин язик.',
   },
 };
 
@@ -39,11 +39,11 @@ function updateNavigation() {
 window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
 
-for (const trigger of document.querySelectorAll('[data-book]')) {
+for (const trigger of document.querySelectorAll('[data-plant]')) {
   trigger.addEventListener('click', () => {
-    const book = descriptions[trigger.dataset.book];
-    dialogTitle.textContent = book.title;
-    dialogText.textContent = book.text;
+    const plant = descriptions[trigger.dataset.plant];
+    dialogTitle.textContent = plant.title;
+    dialogText.textContent = plant.text;
     dialog.classList.add('modal--open');
     dialog.showModal();
   });
@@ -61,6 +61,6 @@ for (const favorite of document.querySelectorAll('[data-favorite]')) {
   favorite.addEventListener('click', () => {
     const selected = favorite.getAttribute('aria-pressed') !== 'true';
     favorite.setAttribute('aria-pressed', String(selected));
-    favorite.textContent = selected ? 'В обраному' : 'В обране';
+    favorite.textContent = selected ? 'У моєму списку' : 'До моїх рослин';
   });
 }
