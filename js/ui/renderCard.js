@@ -17,7 +17,7 @@ export function renderCard(plant) {
         <p class="card__text kit-copy">${escapeHtml(plant.description)}</p>
       </div>
       <div class="card__footer">
-        <button class="button button--secondary" type="button" data-id="${escapeHtml(plant.id)}"
+        <button class="button button--secondary" type="button" data-action="open" data-id="${escapeHtml(plant.id)}"
                 aria-label="Докладніше про рослину ${escapeHtml(plant.name)}">Докладніше</button>
       </div>
     </article>`;

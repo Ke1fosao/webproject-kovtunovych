@@ -37,9 +37,12 @@ categorySelect.addEventListener('change', () => {
 form.addEventListener('submit', event => event.preventDefault());
 
 list.addEventListener('click', event => {
-  const button = event.target.closest('button[data-id]');
+  const button = event.target.closest('button[data-action]');
   if (!button) return;
-  const plant = store.byId(button.dataset.id);
+
+  const { action, id } = button.dataset;
+  if (action !== 'open') return;
+  const plant = store.byId(id);
   if (!plant) return;
 
   dialogTitle.textContent = plant.name;
