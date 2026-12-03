@@ -1,0 +1,30 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 0.6rem;
+  line-height: 1.4;
+
+  &__icon {
+    min-width: 1.15em;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  &--success {
+    color: var(--color-success-text);
+    background: var(--color-success-bg);
+  }
+
+  &--error {
+    color: var(--color-error-text);
+    background: var(--color-error-bg);
+  }
+
+  &--warning {
+    color: var(--color-warning-text);
+    background: var(--color-warning-bg);
+  }
+}
