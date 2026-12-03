@@ -1,0 +1,14 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+main {
+  max-width: v.$card-max-width;
+  padding: max(v.$card-padding-min, 5vw);
+  background: v.$color-surface;
+  border-radius: v.$radius;
+  box-shadow: v.$shadow;
+
+  @include m.respond-to(v.$bp-card-padding-max) {
+    padding: v.$card-padding-max;
+  }
+}

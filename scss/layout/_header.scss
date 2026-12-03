@@ -1,13 +1,5 @@
-@use '../abstracts/variables' as v;
-
-main {
-  max-width: v.$card-max-width;
-  padding: clamp(v.$card-padding-min, 5vw, v.$card-padding-max);
-  background: v.$color-surface;
-  border-radius: v.$radius;
-  box-shadow: v.$shadow;
-}
-
-h1 {
-  margin-top: 0;
+header {
+  & > h1 {
+    margin-top: 0;
+  }
 }

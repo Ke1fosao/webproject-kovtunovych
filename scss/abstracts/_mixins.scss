@@ -1,1 +1,16 @@
-// Спільні правила проєкту.
+@use 'variables' as v;
+
+@mixin grid-center($alignment: center) {
+  display: grid;
+  place-items: $alignment;
+}
+
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin text-flow($line-height: v.$line-height-base) {
+  line-height: $line-height;
+}

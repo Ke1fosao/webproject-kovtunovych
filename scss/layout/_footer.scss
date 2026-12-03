@@ -1,5 +1,7 @@
-@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
 
-p {
-  line-height: v.$line-height-base;
+:is(main, footer) {
+  & > p {
+    @include m.text-flow;
+  }
 }

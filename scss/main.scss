@@ -2,5 +2,6 @@
 @use 'abstracts/mixins' as *;
 @use 'base/reset';
 @use 'base/typography';
+@use 'layout/page';
 @use 'layout/header';
 @use 'layout/footer';
