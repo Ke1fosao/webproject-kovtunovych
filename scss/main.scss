@@ -2,6 +2,7 @@
 @use 'abstracts/mixins' as *;
 @use 'base/reset';
 @use 'base/typography';
+@use 'base/theme';
 @use 'layout/page';
 @use 'layout/header';
 @use 'layout/footer';
@@ -12,3 +13,5 @@
 @use 'components/nav';
 @use 'components/modal';
 @use 'components/alert';
+
+@use 'pages/ui-kit';

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI-кіт · Книжкова полиця</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script src="assets/ui-kit.js" defer></script>
+</head>
+<body class="kit-page">
+  <header class="kit-header">
+    <span class="kit-header__brand">Книжкова полиця</span>
+    <div class="kit-header__actions">
+      <nav class="nav" aria-label="Компоненти UI-кіту">
+        <a id="nav-controls" class="nav__link nav__link--active" href="#controls">Керування</a>
+        <a id="nav-cards" class="nav__link" href="#cards">Картки</a>
+        <a id="nav-alerts" class="nav__link" href="#alerts">Повідомлення</a>
+      </nav>
+      <button id="theme-toggle" class="button button--secondary" type="button">Темна тема</button>
+    </div>
+  </header>
+
+  <main class="kit-shell">
+    <div class="kit-intro">
+      <h1 class="kit-intro__title">UI-кіт</h1>
+      <p class="kit-intro__description">Компоненти для пошуку книжок, каталогу та особистого обраного.</p>
+    </div>
+
+    <section class="kit-panel" id="controls" aria-labelledby="controls-title">
+      <h2 class="kit-panel__title kit-heading" id="controls-title">Керування</h2>
+      <div class="kit-group">
+        <div class="kit-stack">
+          <h3 class="kit-heading">Кнопки</h3>
+          <div class="kit-controls">
+            <button id="demo-primary" type="button" class="button button--primary" data-book="example">Відкрити приклад</button>
+            <a id="demo-secondary" class="button button--secondary" href="#cards">До карток</a>
+            <a id="demo-ghost" class="button button--ghost" href="#alerts">До повідомлень</a>
+            <button id="demo-disabled" class="button button--secondary" type="button" disabled>Недоступно</button>
+          </div>
+        </div>
+        <div class="kit-stack">
+          <h3 class="kit-heading">Поля</h3>
+          <div class="field">
+            <label class="field__label" for="book-search">Пошук книжки</label>
+            <input class="field__input" id="book-search" type="search" placeholder="Назва або автор">
+          </div>
+          <div class="field field--invalid">
+            <label class="field__label" for="demo-email">Електронна пошта</label>
+            <input class="field__input" id="demo-email" type="email" value="reader@" aria-invalid="true" aria-describedby="email-error">
+            <span class="field__error" id="email-error">Помилка: введіть повну адресу пошти.</span>
+          </div>
+          <div class="field field--disabled">
+            <label class="field__label" for="demo-role">Роль</label>
+            <input class="field__input" id="demo-role" value="Читач" disabled>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="kit-group kit-group--lower">
+      <section class="kit-panel" id="cards" aria-labelledby="cards-title">
+        <h2 class="kit-panel__title kit-heading" id="cards-title">Картки книжок</h2>
+        <div class="kit-cards">
+          <article class="card card--featured">
+            <img class="card__image" src="assets/forest-song.png" width="960" height="360" alt="">
+            <div class="card__body">
+              <p class="card__meta kit-copy">Леся Українка · Драма</p>
+              <h3 class="card__title kit-heading">Лісова пісня</h3>
+              <p class="card__text kit-copy">Історія Мавки й Лукаша серед волинських лісів.</p>
+            </div>
+            <div class="card__footer">
+              <button id="details-forest" class="button button--secondary" type="button" data-book="forest" aria-label="Докладніше про «Лісову пісню»">Докладніше</button>
+              <button id="favorite-forest" class="button button--ghost" type="button" data-favorite aria-pressed="false" aria-label="«Лісова пісня» в обраному">В обране</button>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card__image" src="assets/ship.png" width="960" height="360" alt="">
+            <div class="card__body">
+              <p class="card__meta kit-copy">Юрій Яновський · Роман</p>
+              <h3 class="card__title kit-heading">Майстер корабля</h3>
+              <p class="card__text kit-copy">Приморське місто, кінематографісти й будівництво вітрильника.</p>
+            </div>
+            <div class="card__footer">
+              <button id="details-sea" class="button button--secondary" type="button" data-book="sea" aria-label="Докладніше про «Майстра корабля»">Докладніше</button>
+              <button id="favorite-sea" class="button button--ghost" type="button" data-favorite aria-pressed="false" aria-label="«Майстер корабля» в обраному">В обране</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="kit-panel" id="alerts" aria-labelledby="alerts-title">
+        <h2 class="kit-panel__title kit-heading" id="alerts-title">Повідомлення</h2>
+        <div class="kit-stack">
+          <div class="alert alert--success"><span class="alert__icon" aria-hidden="true">✓</span><span><strong>Успіх.</strong> Книжку додано до обраного.</span></div>
+          <div class="alert alert--error"><span class="alert__icon" aria-hidden="true">×</span><span><strong>Помилка.</strong> Не вдалося зберегти зміни.</span></div>
+          <div class="alert alert--warning"><span class="alert__icon" aria-hidden="true">!</span><span><strong>Увага.</strong> Є незбережені зміни.</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="modal" aria-labelledby="modal-title">
+    <div class="modal__overlay" aria-hidden="true"></div>
+    <div class="modal__window">
+      <h2 class="modal__title kit-heading" id="modal-title">Картка книжки</h2>
+      <p class="modal__text kit-copy">Опис видання.</p>
+      <form class="modal__close" method="dialog">
+        <button id="modal-close" class="button button--secondary" type="submit" autofocus>Закрити</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

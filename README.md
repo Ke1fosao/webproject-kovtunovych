@@ -12,3 +12,5 @@
 
 Виконайте `npm ci` та `npm run build:css`, а потім відкрийте `index.html`.
 Для розробки запустіть `npm run css` — Sass перекомпілює стилі після змін.
+
+Вітрина компонентів із перемиканням теми — [ui-kit.html](https://ke1fosao.github.io/webproject-kovtunovych/ui-kit.html). Для локального перегляду відкрийте цей файл після збірки.
