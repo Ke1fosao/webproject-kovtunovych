@@ -14,6 +14,7 @@
       <a class="nav__link" href="index.html">Головна</a>
       <a class="nav__link nav__link--active" href="catalog.html" aria-current="page">Довідник</a>
       <a class="nav__link" href="ui-kit.html">UI-кіт</a>
+      <a class="nav__link" href="#feedback">Зворотний зв’язок</a>
     </nav>
   </header>
   <main class="kit-shell">
@@ -35,6 +36,49 @@
     </form>
     <p class="kit-copy kit-copy--muted" id="catalog-count" aria-live="polite"></p>
     <section class="catalog-results" id="catalog-results" aria-label="Результати пошуку"></section>
+    <section class="kit-panel" id="feedback" aria-labelledby="feedback-title">
+      <h2 class="kit-panel__title kit-heading" id="feedback-title">Зворотний зв’язок</h2>
+      <p class="kit-copy kit-copy--muted">Напишіть про догляд за рослиною або запропонуйте доповнення до довідника.</p>
+      <form class="feedback-form" id="feedback-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="feedback-name">Ім’я</label>
+          <input class="field__input" id="feedback-name" name="name" autocomplete="name" required aria-describedby="feedback-name-error">
+          <span class="field__error" id="feedback-name-error" hidden></span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="feedback-email">Електронна пошта</label>
+          <input class="field__input" id="feedback-email" name="email" type="email" autocomplete="email" required aria-describedby="feedback-email-error">
+          <span class="field__error" id="feedback-email-error" hidden></span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="feedback-topic">Тема звернення</label>
+          <select class="field__input" id="feedback-topic" name="topic" required aria-describedby="feedback-topic-error">
+            <option value="">Виберіть тему</option>
+            <option value="care">Питання про догляд</option>
+            <option value="catalog">Пропозиція до довідника</option>
+            <option value="technical">Питання щодо сайту</option>
+          </select>
+          <span class="field__error" id="feedback-topic-error" hidden></span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="feedback-plantId">Рослина</label>
+          <select class="field__input" id="feedback-plantId" name="plantId" aria-describedby="feedback-plant-help feedback-plantId-error">
+            <option value="">Не вибрано</option>
+          </select>
+          <span class="feedback-form__hint" id="feedback-plant-help">Обов’язково для питань про догляд.</span>
+          <span class="field__error" id="feedback-plantId-error" hidden></span>
+        </div>
+        <div class="field feedback-form__wide">
+          <label class="field__label" for="feedback-message">Повідомлення</label>
+          <textarea class="field__input feedback-form__message" id="feedback-message" name="message" rows="3" required aria-describedby="feedback-message-error"></textarea>
+          <span class="field__error" id="feedback-message-error" hidden></span>
+        </div>
+        <div class="feedback-form__wide feedback-form__actions">
+          <button class="button button--primary" id="feedback-submit" type="submit">Надіслати звернення</button>
+          <div id="feedback-status" role="status" tabindex="-1"></div>
+        </div>
+      </form>
+    </section>
     <noscript>Для формування довідника потрібен JavaScript.</noscript>
   </main>
   <dialog class="modal" id="plant-details" aria-labelledby="details-title">

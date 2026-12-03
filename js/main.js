@@ -1,3 +1,4 @@
+import { initFeedbackForm } from './ui/feedbackForm.js';
 import { categories, plants } from './data/plants.js';
 import { Store } from './services/store.js';
 import { renderList } from './ui/renderList.js';
@@ -64,4 +65,4 @@ dialog.addEventListener('close', () => {
 });
 
 update();
-console.log('countByCategory()', store.countByCategory());
+initFeedbackForm(document.querySelector('#feedback-form'), store.sortedByTitle());
