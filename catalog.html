@@ -28,10 +28,10 @@
         <input class="field__input" type="search" id="catalog-query" name="query" autocomplete="off" placeholder="Наприклад, монстера">
       </div>
       <div class="field">
-        <label class="field__label" for="catalog-category">Категорія</label>
-        <select class="field__input" id="catalog-category" name="category">
-          <option value="">Усі категорії</option>
-        </select>
+        <span class="field__label" id="catalog-category-label">Категорія</span>
+        <div class="kit-controls" id="catalog-category" role="group" aria-labelledby="catalog-category-label">
+          <button class="button button--ghost" type="button" data-category="" aria-pressed="true">Усі</button>
+        </div>
       </div>
     </form>
     <p class="kit-copy kit-copy--muted" id="catalog-count" aria-live="polite"></p>

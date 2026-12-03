@@ -6,7 +6,7 @@ import { renderList } from './ui/renderList.js';
 const store = new Store(plants);
 const form = document.querySelector('#catalog-search');
 const queryInput = document.querySelector('#catalog-query');
-const categorySelect = document.querySelector('#catalog-category');
+const categoryControls = document.querySelector('#catalog-category');
 const list = document.querySelector('#catalog-results');
 const count = document.querySelector('#catalog-count');
 const dialog = document.querySelector('#plant-details');
@@ -14,7 +14,15 @@ const dialogTitle = dialog.querySelector('.modal__title');
 const dialogText = dialog.querySelector('.modal__text');
 let lastTrigger;
 
-categorySelect.append(...categories.map(({ id, name }) => new Option(name, id)));
+for (const { id, name } of categories) {
+  const button = document.createElement('button');
+  button.className = 'button button--ghost';
+  button.type = 'button';
+  button.dataset.category = id;
+  button.setAttribute('aria-pressed', 'false');
+  button.textContent = name;
+  categoryControls.append(button);
+}
 
 let state = { query: '', category: '' };
 
@@ -31,8 +39,13 @@ queryInput.addEventListener('input', () => {
   update();
 });
 
-categorySelect.addEventListener('change', () => {
-  state = { ...state, category: categorySelect.value };
+categoryControls.addEventListener('click', event => {
+  const button = event.target.closest('button[data-category]');
+  if (!button) return;
+
+  categoryControls.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', 'true');
+  state = { ...state, category: button.dataset.category };
   update();
 });
 
