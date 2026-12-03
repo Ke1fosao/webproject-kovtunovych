@@ -25,6 +25,7 @@ export class Plant {
   }
 
   isNew(now = new Date()) {
+    if (!this.createdAt) return false;
     const age = now.getTime() - Date.parse(this.createdAt);
     return age >= 0 && age <= THIRTY_DAYS;
   }

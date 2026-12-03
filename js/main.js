@@ -1,9 +1,10 @@
+import { getPlants } from './services/api.js';
 import { initFeedbackForm } from './ui/feedbackForm.js';
-import { categories, plants } from './data/plants.js';
+import { categories } from './data/plants.js';
 import { Store } from './services/store.js';
 import { renderList } from './ui/renderList.js';
 
-const store = new Store(plants);
+let store = new Store([]);
 const form = document.querySelector('#catalog-search');
 const queryInput = document.querySelector('#catalog-query');
 const categoryControls = document.querySelector('#catalog-category');
@@ -78,4 +79,17 @@ dialog.addEventListener('close', () => {
 });
 
 update();
-initFeedbackForm(document.querySelector('#feedback-form'), store.sortedByTitle());
+async function load() {
+  count.textContent = 'Завантаження рослин…';
+  list.innerHTML = '<div class="alert alert--warning" role="status">Отримуємо дані з GBIF…</div>';
+  try {
+    const plants = await getPlants();
+    store = new Store(plants);
+    update();
+    initFeedbackForm(document.querySelector('#feedback-form'), store.sortedByTitle());
+  } catch (error) {
+    count.textContent = '';
+    list.innerHTML = '<div class="alert alert--error" role="alert">Не вдалося завантажити довідник.</div>';
+  }
+}
+load();
