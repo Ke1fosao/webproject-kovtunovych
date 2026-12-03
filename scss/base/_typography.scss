@@ -1,6 +1,8 @@
+@use '../abstracts/variables' as v;
+
 :root {
   color-scheme: light;
-  font-family: system-ui, sans-serif;
-  color: #162539;
-  background: #edf3f8;
+  font-family: v.$font-base;
+  color: v.$color-text;
+  background: v.$color-bg;
 }

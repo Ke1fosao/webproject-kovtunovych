@@ -1,1 +1,29 @@
-// Спільні значення проєкту.
+// Кольори
+$color-primary: #162539;
+$color-secondary: #f0a202;
+$color-text: $color-primary;
+$color-muted: #6b7280;
+$color-bg: #edf3f8;
+$color-surface: #ffffff;
+$color-border: #e5e7eb;
+
+// Типографіка
+$font-base: system-ui, sans-serif;
+$fs-base: 1rem;
+$fs-lg: 1.25rem;
+$fs-xl: 1.75rem;
+$line-height-base: 1.6;
+
+// Розміри та ефекти
+$radius: 1rem;
+$space: 0.5rem;
+$shadow: 0 8px 28px rgba($color-primary, calc(26 / 255));
+$transition: 0.2s ease;
+$card-max-width: 38rem;
+$card-padding-min: 3 * $space;
+$card-padding-max: 6 * $space;
+
+// Точки адаптивності
+$bp-tablet: 768px;
+$bp-desktop: 1200px;
+$bp-card-padding-max: 60rem;

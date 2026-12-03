@@ -1,9 +1,11 @@
+@use '../abstracts/variables' as v;
+
 main {
-  max-width: 38rem;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  background: white;
-  border-radius: 1rem;
-  box-shadow: 0 8px 28px #1625391a;
+  max-width: v.$card-max-width;
+  padding: clamp(v.$card-padding-min, 5vw, v.$card-padding-max);
+  background: v.$color-surface;
+  border-radius: v.$radius;
+  box-shadow: v.$shadow;
 }
 
 h1 {
