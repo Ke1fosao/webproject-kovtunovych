@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="pr2-schema" name="Ескіз структури БД">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="650">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="categories" value="&lt;b&gt;categories&lt;/b&gt;&lt;hr&gt;PK  id&lt;br&gt;name (UNIQUE)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=20;fillColor=#ffffff;strokeColor=#303030;" vertex="1" parent="1">
+          <mxGeometry x="25" y="130" width="302" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="books" value="&lt;b&gt;books&lt;/b&gt;&lt;hr&gt;PK  id&lt;br&gt;FK  category_id&lt;br&gt;title, author&lt;br&gt;description&lt;br&gt;cover_path&lt;br&gt;created_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=20;fillColor=#ffffff;strokeColor=#303030;" vertex="1" parent="1">
+          <mxGeometry x="414" y="42" width="304" height="219" as="geometry" />
+        </mxCell>
+        <mxCell id="favorites" value="&lt;b&gt;favorites&lt;/b&gt;&lt;hr&gt;PK, FK  user_id&lt;br&gt;PK, FK  book_id&lt;br&gt;created_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=20;fillColor=#ffffff;strokeColor=#303030;" vertex="1" parent="1">
+          <mxGeometry x="827" y="130" width="325" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;hr&gt;PK  id&lt;br&gt;name, email (UNIQUE)&lt;br&gt;password_hash, role&lt;br&gt;created_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=20;fillColor=#ffffff;strokeColor=#303030;" vertex="1" parent="1">
+          <mxGeometry x="827" y="409" width="325" height="161" as="geometry" />
+        </mxCell>
+        <mxCell id="messages" value="&lt;b&gt;messages&lt;/b&gt;&lt;hr&gt;PK  id&lt;br&gt;FK  user_id (може бути NULL)&lt;br&gt;sender_name, sender_email&lt;br&gt;subject, body, status&lt;br&gt;created_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=20;fillColor=#ffffff;strokeColor=#303030;" vertex="1" parent="1">
+          <mxGeometry x="377" y="390" width="341" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=18;" edge="1" source="categories" target="books" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=18;" edge="1" source="books" target="favorites" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=18;" edge="1" source="users" target="favorites" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=18;" edge="1" source="users" target="messages" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
